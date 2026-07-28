@@ -314,13 +314,19 @@ flutter run
 ---
 
 # 📸 Screenshots
+### dasboard
+![dashboard](screenshots/customer.png)
 
 
+### profie
+![profile](screenshots/profile.png)
 
 
+### vendor
+![create vendor](screenshots/createvendor.png)
 
-
----
+### vendor
+![create vendor](screenshots/settings.png)
 
 # 📚 Packages Used
 
