@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "393850355596",
+    "project_id": "zenmart-pro-7cf66",
+    "storage_bucket": "zenmart-pro-7cf66.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:393850355596:android:685ce33c47b629be8a20a9",
+        "android_client_info": {
+          "package_name": "com.example.zenmart_pro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0dj6-LoPhxxtJtUZiTWxjSH4N5Y619DA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

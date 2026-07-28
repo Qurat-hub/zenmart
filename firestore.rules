@@ -1,0 +1,87 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function role() {
+      return userDoc().data.role;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && role() == 'super_admin';
+    }
+
+    function isVendor() {
+      return isSignedIn() && role() == 'vendor';
+    }
+
+    // True when the caller is the vendor who owns the shop referenced by shopId.
+    function ownsShop(shopId) {
+      return isVendor() && userDoc().data.shopId == shopId;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSuperAdmin() ||
+        (isSignedIn() && request.auth.uid == userId &&
+         request.resource.data.role == resource.data.role);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /shops/{shopId} {
+      allow read: if true;
+      allow create: if isSuperAdmin() || isVendor();
+      allow update: if isSuperAdmin() || ownsShop(shopId);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create: if isSuperAdmin() ||
+        ownsShop(request.resource.data.shopId);
+      allow update, delete: if isSuperAdmin() || ownsShop(resource.data.shopId);
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isSuperAdmin() ||
+        ownsShop(request.resource.data.shopId);
+      allow update, delete: if isSuperAdmin() || ownsShop(resource.data.shopId);
+    }
+
+    match /orders/{orderId} {
+      allow read: if isSuperAdmin() ||
+        (isSignedIn() && (resource.data.customerId == request.auth.uid ||
+                           resource.data.riderId == request.auth.uid ||
+                           ownsShop(resource.data.shopId)));
+      allow create: if isSignedIn();
+      allow update: if isSuperAdmin() ||
+        ownsShop(resource.data.shopId) ||
+        (isSignedIn() && resource.data.riderId == request.auth.uid);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isSuperAdmin() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+    }
+
+    match /notifications/{notificationId} {
+      allow read, update: if isSignedIn() &&
+        resource.data.receiverId == request.auth.uid;
+      allow create: if isSignedIn();
+      allow delete: if isSuperAdmin();
+    }
+  }
+}

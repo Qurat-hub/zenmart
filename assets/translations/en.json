@@ -1,0 +1,15 @@
+{
+  "app_name": "Zen Mart Pro",
+  "login": "Login",
+  "signup": "Sign Up",
+  "email": "Email",
+  "password": "Password",
+  "forgot_password": "Forgot Password?",
+  "home": "Home",
+  "wishlist": "Wishlist",
+  "cart": "Cart",
+  "profile": "Profile",
+  "settings": "Settings",
+  "logout": "Logout",
+  "note": "Full EN/UR/AR translation catalogs land in the Multi-Language milestone."
+}
